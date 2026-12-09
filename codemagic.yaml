@@ -1,0 +1,20 @@
+workflows:
+  sidestore-unsigned:
+    name: SideStore unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: 16.4
+      cocoapods: default
+    scripts:
+      - name: Build SideStore khong ky
+        script: |
+          xcodebuild -project AltStore.xcodeproj -scheme SideStore -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR=build/Release-iphoneos
+      - name: Dong goi thanh IPA
+        script: |
+          cd build/Release-iphoneos
+          mkdir -p Payload
+          cp -r SideStore.app Payload/
+          zip -r SideStore.ipa Payload
+    artifacts:
+      - build/Release-iphoneos/SideStore.ipa

@@ -9,12 +9,12 @@ workflows:
     scripts:
       - name: Build SideStore khong ky
         script: |
-          xcodebuild -project AltStore.xcodeproj -scheme SideStore -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR=build/Release-iphoneos
+          xcodebuild -project AltStore.xcodeproj -scheme SideStore -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO SWIFT_ENABLE_EXPLICIT_MODULES=NO -derivedDataPath build
       - name: Dong goi thanh IPA
         script: |
-          cd build/Release-iphoneos
+          cd build/Build/Products/Release-iphoneos
           mkdir -p Payload
           cp -r SideStore.app Payload/
           zip -r SideStore.ipa Payload
     artifacts:
-      - build/Release-iphoneos/SideStore.ipa
+      - build/Build/Products/Release-iphoneos/SideStore.ipa
